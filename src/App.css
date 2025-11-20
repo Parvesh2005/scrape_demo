@@ -1,0 +1,397 @@
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0f172a;       /* Deep Navy */
+  --accent: #0ea5e9;        /* Sky Blue */
+  --secondary: #64748b;     /* Slate Grey */
+  --bg: #f8fafc;            /* Very light blue-grey */
+  --surface: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+/* Global Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--primary);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+.nav-content {
+  width: 100%;
+  padding: 0 40px; /* Wide padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.brand-highlight { color: var(--accent); }
+
+/* --- Hero Section --- */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  padding: 4rem 0 6rem; /* Extra padding bottom for search overlap */
+  text-align: center;
+  width: 100%;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0 0 1rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  color: #94a3b8;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+/* --- Search/Filter Bar --- */
+.search-container {
+  max-width: 1200px; /* Keep search centered and reasonable width */
+  width: 90%;
+  margin: -3.5rem auto 2.5rem; /* Overlap hero */
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 10;
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secondary);
+  cursor: pointer;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--primary);
+}
+
+.tab-btn.active {
+  background-color: #e0f2fe;
+  color: var(--accent);
+}
+
+/* --- Main Content Layout (Full Width) --- */
+.container {
+  width: 100%;
+  padding: 0 40px 60px; /* Wide side padding */
+}
+
+.results-count {
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.card-grid {
+  display: grid;
+  /* Slightly wider cards to fill the wide screen better */
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* --- Generic Card Styles --- */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.15);
+  border-color: #cbd5e1;
+}
+
+/* --- Hotel Specifics --- */
+.hotel-image {
+  height: 220px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.card-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.hotel-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+.star-rating {
+  color: var(--warning);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #fffbeb;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.location-text {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.amenities-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.amenity-pill {
+  font-size: 0.75rem;
+  background: #f1f5f9;
+  color: var(--secondary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* --- Flight Specifics --- */
+.flight-card {
+  padding: 0;
+}
+
+.flight-top {
+  padding: 1.5rem;
+  border-bottom: 1px dashed #e2e8f0;
+  background: white;
+}
+
+.flight-bottom {
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.airline-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.airline-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.flight-class {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  color: var(--secondary);
+  border: 1px solid #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.route-visual {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.time-code {
+  text-align: center;
+  min-width: 60px;
+}
+
+.big-time {
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: block;
+  color: var(--primary);
+}
+
+.airport-code {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  font-weight: 600;
+  margin-top: 4px;
+  display: block;
+}
+
+.duration-line {
+  flex: 1;
+  margin: 0 2rem;
+  text-align: center;
+  position: relative;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+.duration-line::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #e2e8f0;
+  margin-top: 6px;
+  position: relative;
+}
+
+/* Little plane icon on the duration line */
+.duration-line::before {
+  content: '✈';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+  font-size: 10px;
+  color: #cbd5e1;
+  background: white;
+  padding: 0 5px;
+  z-index: 1;
+}
+
+/* --- Price & Actions --- */
+.price-area {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.price-label {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.price-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.book-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.book-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+/* --- Inputs (Dummy Search) --- */
+input[type="text"] {
+  transition: border-color 0.2s;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
